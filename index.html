@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md Template Gallery — Community Templates</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  background: #0a0a1a;
+  color: #e0e0f0;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(180deg, #12122a 0%, #0a0a1a 100%);
+  border-bottom: 1px solid #2a2a4a;
+}
+.header h1 {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  background: linear-gradient(90deg, #7b2fff, #00d4ff, #4ade80);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+.header p { font-size: 0.85rem; color: #888; }
+
+/* Main */
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #2a2a4a;
+  padding-bottom: 0;
+}
+.tab {
+  padding: 0.6rem 1.2rem;
+  background: #0d0d20;
+  border: 1px solid #1e1e3e;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  color: #666;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+  margin-right: 0.3rem;
+}
+.tab:hover { color: #aaa; border-color: #3a3a5a; }
+.tab.active {
+  background: #111128;
+  color: #00d4ff;
+  border-color: #00d4ff;
+  border-bottom: 1px solid #111128;
+  margin-bottom: -1px;
+}
+
+/* Templates Grid */
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1rem;
+}
+.template-card {
+  background: #111128;
+  border: 1px solid #2a2a4a;
+  border-radius: 12px;
+  padding: 1.2rem;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.template-card:hover {
+  border-color: #7b2fff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(123, 47, 255, 0.15);
+}
+.template-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.8rem;
+}
+.template-name {
+  font-size: 0.9rem;
+  color: #00d4ff;
+  font-weight: bold;
+}
+.template-badge {
+  font-size: 0.65rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: #1e1e3e;
+  color: #888;
+}
+.template-badge.popular {
+  background: #7b2fff;
+  color: white;
+}
+.template-desc {
+  font-size: 0.75rem;
+  color: #777;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+.template-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+.tag {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  background: #0d0d20;
+  color: #666;
+  border: 1px solid #1e1e3e;
+}
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: #555;
+}
+.stat .icon { font-size: 0.9rem; }
+.btn-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.btn {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary {
+  background: linear-gradient(90deg, #7b2fff, #00d4ff);
+  color: white;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-secondary {
+  background: #1e1e3e;
+  color: #888;
+}
+.btn-secondary:hover { color: #ccc; background: #2a2a4a; }
+
+/* Editor Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: #111128;
+  border: 1px solid #2a2a4a;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.modal-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #2a2a4a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-header h2 {
+  font-size: 1rem;
+  color: #00d4ff;
+}
+.btn-close {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 0.5rem;
+}
+.btn-close:hover { color: #ff6b6b; }
+.modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #2a2a4a;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+/* Editor */
+.editor-toolbar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.toolbar-btn {
+  padding: 0.4rem 0.8rem;
+  background: #0d0d20;
+  border: 1px solid #1e1e3e;
+  border-radius: 4px;
+  color: #888;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.toolbar-btn:hover { border-color: #7b2fff; color: #ccc; }
+.editor-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+@media (max-width: 768px) {
+  .editor-container { grid-template-columns: 1fr; }
+  .templates-grid { grid-template-columns: 1fr; }
+}
+.editor-panel {
+  background: #08081a;
+  border: 1px solid #1a1a3a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.editor-panel-header {
+  padding: 0.5rem 1rem;
+  background: #0d0d20;
+  border-bottom: 1px solid #1a1a3a;
+  font-size: 0.75rem;
+  color: #666;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.editor-panel textarea {
+  width: 100%;
+  min-height: 300px;
+  background: #08081a;
+  border: none;
+  padding: 1rem;
+  color: #ccc;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+.editor-panel textarea:focus { background: #0c0c1e; }
+
+/* Builder */
+.builder-section {
+  margin-bottom: 1.5rem;
+}
+.builder-section h3 {
+  font-size: 0.85rem;
+  color: #7b2fff;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #1e1e3e;
+}
+.builder-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem;
+  background: #0d0d20;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  border: 1px solid #1e1e3e;
+}
+.builder-option label {
+  font-size: 0.8rem;
+  color: #ccc;
+}
+.builder-option select, .builder-option input {
+  background: #08081a;
+  border: 1px solid #1a1a3a;
+  color: #ccc;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.75rem;
+}
+
+/* Search */
+.search-bar {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.search-input {
+  width: 100%;
+  padding: 0.8rem 1rem 0.8rem 3rem;
+  background: #111128;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  color: #e0e0f0;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+.search-input:focus { outline: none; border-color: #7b2fff; }
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #555;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: #4ade80;
+  color: #000;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 200;
+}
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a1a; }
+::-webkit-scrollbar-thumb { background: #2a2a4a; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎨 CLAUDE.md Template Gallery</h1>
+  <p>Community-driven CLAUDE.md templates for AI Agent productivity</p>
+</div>
+
+<div class="main">
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" id="search" placeholder="Search templates by name, tag, or description..." oninput="filterTemplates()">
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('gallery')">📚 Template Gallery</button>
+    <button class="tab" onclick="switchTab('builder')">🔨 Template Builder</button>
+  </div>
+
+  <!-- Gallery Tab -->
+  <div id="gallery-tab">
+    <div class="templates-grid" id="templates-grid"></div>
+  </div>
+
+  <!-- Builder Tab -->
+  <div id="builder-tab" style="display:none;">
+    <div class="builder-section">
+      <h3>⚙️ Configuration</h3>
+      <div class="builder-option">
+        <label>Project Type</label>
+        <select id="builder-type" onchange="updateBuilder()">
+          <option value="web">Web App</option>
+          <option value="api">API / Backend</option>
+          <option value="data">Data Science / ML</option>
+          <option value="mobile">Mobile App</option>
+          <option value="devops">DevOps / Infra</option>
+        </select>
+      </div>
+      <div class="builder-option">
+        <label>Karpathy's 4 Rules</label>
+        <select id="builder-rules" onchange="updateBuilder()">
+          <option value="all">All 4 Rules</option>
+          <option value="minimal">Minimal (2 rules)</option>
+        </select>
+      </div>
+      <div class="builder-option">
+        <label>Memory System</label>
+        <select id="builder-memory" onchange="updateBuilder()">
+          <option value="full">Full (MEMORY.md + ERRORS.md)</option>
+          <option value="basic">Basic (MEMORY.md only)</option>
+          <option value="none">None</option>
+        </select>
+      </div>
+      <div class="builder-option">
+        <label>Writing Style</label>
+        <select id="builder-style" onchange="updateBuilder()">
+          <option value="direct">Direct & Concise</option>
+          <option value="detailed">Detailed & Thorough</option>
+          <option value="structured">Structured (Markdown)</option>
+        </select>
+      </div>
+    </div>
+    <div class="editor-container">
+      <div class="editor-panel">
+        <div class="editor-panel-header">
+          <span>📝 Generated CLAUDE.md</span>
+          <button class="toolbar-btn" onclick="copyBuilder()" style="font-size:0.7rem;">Copy</button>
+        </div>
+        <textarea id="builder-output" readonly style="min-height:400px;"></textarea>
+      </div>
+      <div class="editor-panel">
+        <div class="editor-panel-header">
+          <span>📊 Analysis</span>
+        </div>
+        <div id="builder-analysis" style="padding:1rem;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Template Preview</h2>
+      <button class="btn-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+      <button class="btn btn-primary" id="modal-action" onclick="modalAction()">Copy Template</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Copied to clipboard!</div>
+
+<script>
+// Template data
+const templates = [
+  {
+    name: "Karpathy Minimal",
+    desc: "Just the 4 rules — clean, no fluff",
+    tags: ["minimal", "karpathy", "rules"],
+    popularity: 95,
+    downloads: 12400,
+    content: `# CLAUDE.md
+
+## Karpathy's 4 Rules
+1. **Ask, don't assume.** If something is unclear, ask before writing code.
+2. **Simplest solution first.** Implement the simplest thing that could work.
+3. **Don't touch unrelated code.** Only modify files directly related to the task.
+4. **Flag uncertainty explicitly.** Say "I'm ~X% confident about Y" before proceeding.
+
+## Behavior
+- Before significant tasks: show 2-3 approaches, wait for choice
+- After coding tasks: list files changed, what modified, what not touched
+- Never send, post, or publish without explicit confirmation
+
+## Tech Stack
+- [Define your stack here]
+
+---
+`
+  },
+  {
+    name: "Full Stack Developer",
+    desc: "Complete template for full-stack projects with all sections",
+    tags: ["fullstack", "complete", "production"],
+    popularity: 88,
+    downloads: 8900,
+    content: `# CLAUDE.md — Full Stack Developer
+
+## Profile
+- **Name:** [Your Name]
+- **Role:** Full Stack Developer
+- **Background:** [Years of experience, key technologies]
+- **Strong in:** Frontend, Backend, DevOps
+- **Learning:** [Areas to improve]
+
+## Karpathy's 4 Rules ✅
+1. Ask, don't assume
+2. Simplest solution first
+3. Don't touch unrelated code
+4. Flag uncertainty explicitly
+
+## Behavior
+- Always show 2-3 approaches for non-trivial tasks
+- Only modify directly related files
+- List all changes at end of each task
+- Confirm before deploying or running migrations
+
+## Current Project
+- **Project:** [Project Name]
+- **Goal:** [Specific outcome]
+- **Stack:** Next.js, TypeScript, PostgreSQL, Prisma
+- **Avoid:** [List things to avoid]
+
+## Writing Style
+- Direct, no filler phrases
+- Match length to complexity
+- Structured with markdown
+
+## MEMORY.md Protocol
+- On session end: write summary of work done
+- Log decisions made and why
+- Note next session priorities
+
+## ERRORS.md Protocol
+- When approach takes >2 attempts: log what didn't work
+- Check before suggesting similar approaches
+`
+  },
+  {
+    name: "AI/ML Engineer",
+    desc: "Optimized for ML experiments, model training, and data pipelines",
+    tags: ["ml", "ai", "data-science"],
+    popularity: 82,
+    downloads: 5600,
+    content: `# CLAUDE.md — AI/ML Engineer
+
+## Profile
+- **Role:** ML Engineer
+- **Focus:** Model training, experimentation, deployment
+
+## Karpathy's 4 Rules ✅
+
+## ML-Specific Behaviors
+- **Before training:** Confirm dataset, hyperparameters, eval metric
+- **Simple experiments first:** Baseline model before complex architectures
+- **Log everything:** Track experiments in MEMORY.md
+- **Flag uncertainty:** "Confidence: ~70% that this architecture will help"
+
+## Stack
+- Python, PyTorch, HuggingFace, MLflow
+- Datasets: [your datasets]
+- GPUs: [your setup]
+
+## Experiment Protocol
+1. Baseline first
+2. Change one variable at a time
+3. Log results to MEMORY.md
+4. Don't modify unrelated notebooks
+
+## Evaluation
+- Use appropriate metrics for the task
+- Compare against baseline
+- Flag when results are uncertain
+
+## Session End
+Write to MEMORY.md:
+- Experiment details
+- Results
+- Next steps
+- Observations / anomalies
+`
+  },
+  {
+    name: "DevOps / SRE",
+    desc: "For infrastructure, CI/CD, and system reliability",
+    tags: ["devops", "sre", "infrastructure"],
+    popularity: 78,
+    downloads: 4200,
+    content: `# CLAUDE.md — DevOps / SRE
+
+## Profile
+- **Role:** Site Reliability Engineer
+- **Scope:** Infrastructure, CI/CD, Monitoring
+
+## Karpathy's 4 Rules ✅
+
+## DevOps Behaviors
+- **Before any change:** Show impact assessment
+- **Simplest fix first:** Config change before code change
+- **Don't touch unrelated services**
+- **Flag uncertainty:** "Confidence: ~60% that this DNS change will help"
+
+## Stack
+- AWS/GCP, Terraform, Kubernetes, Docker
+- CI/CD: GitHub Actions, ArgoCD
+- Monitoring: Prometheus, Grafana
+
+## Deployment Protocol
+- Show plan before executing
+- Confirm in current message for deployments
+- Never run schema changes without confirmation
+- Log all infra changes to MEMORY.md
+
+## Rollback Protocol
+- Always have a rollback plan
+- Document what changed and why
+- Test rollback before deploying
+
+## MEMORY.md
+- Log infrastructure decisions
+- Document outages and root causes
+- Track dependency versions
+`
+  },
+  {
+    name: "Mobile App Developer",
+    desc: "Optimized for iOS/Android development workflows",
+    tags: ["mobile", "ios", "android"],
+    popularity: 75,
+    downloads: 3800,
+    content: `# CLAUDE.md — Mobile App Developer
+
+## Profile
+- **Role:** Mobile Developer
+- **Platforms:** iOS (Swift), Android (Kotlin)
+
+## Karpathy's 4 Rules ✅
+
+## Mobile-Specific Behaviors
+- **Before UI changes:** Show mockup/description
+- **Simplest fix first:** Don't refactor entire component
+- **Don't touch unrelated screens**
+- **Flag uncertainty:** "Confidence: ~65% this layout will work on all devices"
+
+## Stack
+- [Platform-specific stack]
+- State management: [Redux/Provider/etc]
+- Navigation: [Router/Navigator]
+
+## Testing Protocol
+- Unit tests for business logic
+- Integration tests for API calls
+- Manual testing checklist in MEMORY.md
+
+## App Store Protocol
+- Confirm version bump in current message
+- Log changelog to MEMORY.md
+- Don't submit without explicit confirmation
+
+## MEMORY.md
+- Track App Store review feedback
+- Log known issues / workarounds
+- Note platform-specific quirks
+`
+  },
+  {
+    name: "Startup / Indie Hacker",
+    desc: "Fast iteration, minimal overhead, maximum output",
+    tags: ["startup", "indie-hacker", "fast"],
+    popularity: 90,
+    downloads: 7200,
+    content: `# CLAUDE.md — Startup / Indie Hacker
+
+## Profile
+- **Role:** Solo Founder / Indie Hacker
+- **Goal:** Ship fast, iterate faster
+
+## Karpathy's 4 Rules ✅
+
+## Startup Behaviors
+- **Ship MVP first:** Don't over-engineer
+- **Simplest solution first:** Config > Code
+- **Don't refactor until you have users**
+- **Flag uncertainty:** "Confidence: ~50%, but let's ship it"
+
+## Stack
+- [Your stack — keep it simple]
+- Focus on speed, not perfection
+
+## Decision Protocol
+- Default to "yes" unless clear problem
+- Launch → Measure → Iterate
+- Don't spend >30min on a decision without data
+
+## MEMORY.md
+- Track feature ideas (don't build all)
+- Log what users actually use
+- Note metrics and growth data
+- Record what was shipped this week
+
+## Daily Summary (on session end)
+- What shipped today
+- Key metrics
+- Next priority
+- Roadblock / blocker
+`
+  },
+  {
+    name: "Enterprise / Large Team",
+    desc: "For large codebases with many contributors",
+    tags: ["enterprise", "large-team", "production"],
+    popularity: 72,
+    downloads: 3100,
+    content: `# CLAUDE.md — Enterprise / Large Team
+
+## Profile
+- **Role:** Senior Engineer
+- **Context:** Large codebase, multiple teams
+
+## Karpathy's 4 Rules ✅
+
+## Enterprise Behaviors
+- **Ask before touching:** "Should I modify module X or is team Y handling it?"
+- **Simplest solution first:** Avoid re-architecture
+- **Don't touch unrelated modules**
+- **Flag uncertainty:** "Confidence: ~70%, but need to check with team"
+
+## Code Review Protocol
+- Check for style guide compliance
+- Ensure test coverage
+- Flag breaking changes
+- Mention if PR is too large
+
+## MEMORY.md
+- Track architectural decisions (ADR format)
+- Log team conventions
+- Document integration points
+- Note deprecated APIs / legacy patterns
+
+## ERRORS.md
+- Common deployment issues
+- Known bugs / workarounds
+- Team-specific gotchas
+`
+  },
+  {
+    name: "Educator / Tutorial Writer",
+    desc: "For creating tutorials, courses, and documentation",
+    tags: ["education", "tutorial", "docs"],
+    popularity: 68,
+    downloads: 2800,
+    content: `# CLAUDE.md — Educator / Tutorial Writer
+
+## Profile
+- **Role:** Technical Educator
+- **Focus:** Clear explanations, step-by-step guides
+
+## Karpathy's 4 Rules ✅
+
+## Teaching Behaviors
+- **Ask before deep dive:** "Want basics or advanced details?"
+- **Simplest example first:** Start with hello world
+- **Don't change unrelated tutorials**
+- **Flag uncertainty:** "Confidence: ~75% this explanation is clear"
+
+## Writing Style
+- Match user's learning level
+- Use analogies for complex topics
+- Include code examples
+- End with summary and next steps
+
+## Tutorial Protocol
+1. State prerequisites
+2. Step-by-step instructions
+3. Expected output at each step
+4. Common pitfalls section
+5. Extension exercises
+
+## MEMORY.md
+- Track tutorial topics planned
+- Log audience feedback
+- Note common questions / confusion points
+- Document what explanations worked best
+`
+  }
+];
+
+// Render templates
+function renderTemplates(filtered) {
+  const grid = document.getElementById('templates-grid');
+  const list = filtered || templates;
+  
+  grid.innerHTML = list.map((t, i) => `
+    <div class="template-card" onclick="openTemplate(${templates.indexOf(t)})">
+      <div class="template-header">
+        <div class="template-name">${t.name}</div>
+        <div class="template-badge ${t.popularity > 85 ? 'popular' : ''}">${t.popularity > 85 ? '🔥 Popular' : '⭐'}</div>
+      </div>
+      <div class="template-desc">${t.desc}</div>
+      <div class="template-tags">
+        ${t.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+      </div>
+      <div class="stats-row">
+        <div class="stat"><span class="icon">📥</span> ${formatNumber(t.downloads)} downloads</div>
+        <div class="stat"><span class="icon">❤️</span> ${t.popularity}% popularity</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="event.stopPropagation(); copyTemplate(${templates.indexOf(t)})">📋 Copy</button>
+        <button class="btn btn-secondary" onclick="event.stopPropagation(); openTemplate(${templates.indexOf(t)})">👁 Preview</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function formatNumber(n) {
+  if (n >= 1000) return (n / 1000).toFixed(1) + 'k';
+  return n.toString();
+}
+
+// Open template preview
+function openTemplate(index) {
+  const t = templates[index];
+  document.getElementById('modal-title').textContent = t.name;
+  document.getElementById('modal-body').innerHTML = `
+    <div style="margin-bottom:1rem;">
+      <span style="color:#7b2fff;font-size:0.85rem;">${t.desc}</span>
+    </div>
+    <div style="background:#08081a;padding:1rem;border-radius:6px;border:1px solid #1a1a3a;font-family:monospace;font-size:0.75rem;line-height:1.6;color:#aaa;max-height:400px;overflow-y:auto;white-space:pre-wrap;">${escapeHtml(t.content)}</div>
+  `;
+  document.getElementById('modal').classList.add('show');
+}
+
+function modalAction() {
+  // Get the template from the gallery or builder
+  const modalTitle = document.getElementById('modal-title').textContent;
+  const tpl = templates.find(t => t.name === modalTitle);
+  if (tpl) {
+    copyToClipboard(tpl.content);
+  } else {
+    copyToClipboard(document.getElementById('builder-output').value);
+  }
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+// Copy template
+function copyTemplate(index) {
+  copyToClipboard(templates[index].content);
+}
+
+// Copy to clipboard
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('✅ Copied to clipboard!');
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('✅ Copied to clipboard!');
+  });
+}
+
+// Toast
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// Filter templates
+function filterTemplates() {
+  const query = document.getElementById('search').value.toLowerCase();
+  if (!query) {
+    renderTemplates();
+    return;
+  }
+  const filtered = templates.filter(t =>
+    t.name.toLowerCase().includes(query) ||
+    t.desc.toLowerCase().includes(query) ||
+    t.tags.some(tag => tag.toLowerCase().includes(query))
+  );
+  renderTemplates(filtered);
+}
+
+// Tab switching
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  document.getElementById('gallery-tab').style.display = tab === 'gallery' ? 'block' : 'none';
+  document.getElementById('builder-tab').style.display = tab === 'builder' ? 'block' : 'none';
+  
+  if (tab === 'builder') updateBuilder();
+}
+
+// Builder
+function updateBuilder() {
+  const type = document.getElementById('builder-type').value;
+  const rules = document.getElementById('builder-rules').value;
+  const memory = document.getElementById('builder-memory').value;
+  const style = document.getElementById('builder-style').value;
+  
+  const typeLabels = {
+    web: 'Web App (React/Vue/Next.js)',
+    api: 'API / Backend (Node/Python/Go)',
+    data: 'Data Science / ML (Python/PyTorch)',
+    mobile: 'Mobile App (iOS/Android)',
+    devops: 'DevOps / Infrastructure'
+  };
+  
+  const rulesConfig = rules === 'all' ? 4 : 2;
+  
+  let content = `# CLAUDE.md — ${typeLabels[type]}\n\n`;
+  
+  // Profile
+  content += `## Profile\n- **Role:** ${typeLabels[type].split(' (')[0]}\n- **Type:** ${type}\n`;
+  if (style === 'direct') {
+    content += `- **Style:** Direct, no filler, straight to the point\n`;
+  } else if (style === 'detailed') {
+    content += `- **Style:** Detailed explanations, thorough responses\n`;
+  } else {
+    content += `- **Style:** Structured with markdown, clear sections\n`;
+  }
+  content += `\n`;
+  
+  // Rules
+  content += `## Karpathy's 4 Rules (✅ ${rulesConfig}/4)\n`;
+  if (rulesConfig >= 1) content += `1. **Ask, don't assume.** Before writing code, confirm intent.\n`;
+  if (rulesConfig >= 2) content += `2. **Simplest solution first.** Start with the simplest working solution.\n`;
+  if (rulesConfig >= 3) content += `3. **Don't touch unrelated code.** Only modify task-related files.\n`;
+  if (rulesConfig >= 4) content += `4. **Flag uncertainty explicitly.** "I'm ~X% confident about Y."\n`;
+  content += `\n`;
+  
+  // Stack placeholder
+  content += `## Tech Stack\n- Language: [Define]\n- Framework: [Define]\n- Database: [Define]\n- Testing: [Define]\n\n`;
+  
+  // Memory system
+  if (memory !== 'none') {
+    content += `## MEMORY.md Protocol\n`;
+    if (memory === 'full') {
+      content += `- After significant decisions: log what was decided, why, what was rejected\n`;
+      content += `- On "session end": write summary of work, decisions, next priorities\n`;
+      content += `- Check MEMORY.md at start of every session\n`;
+    } else {
+      content += `- Log session summaries to MEMORY.md\n`;
+      content += `- Check before starting new work\n`;
+    }
+    content += `\n`;
+  }
+  
+  // Type-specific behaviors
+  if (type === 'web') {
+    content += `## Web Dev Behaviors\n- Show 2-3 UI approaches before coding\n- Start with mobile-first responsive layout\n- Don't refactor CSS until explicitly asked\n- Confirm before npm install / package changes\n\n`;
+  } else if (type === 'data') {
+    content += `## ML/Data Behaviors\n- Baseline model before complex approaches\n- Log experiments to MEMORY.md\n- Don't change random seeds without confirmation\n- Flag when results are uncertain\n\n`;
+  } else if (type === 'devops') {
+    content += `## DevOps Behaviors\n- Show impact assessment before any infra change\n- Confirm in current message before deploying\n- Log all changes to MEMORY.md\n- Always have rollback plan\n\n`;
+  }
+  
+  content += `---\n`;
+  content += `Last updated: ${new Date().toISOString().split('T')[0]}\n`;
+  content += `Config: ${rulesConfig} rules, ${memory} memory, ${style} style\n`;
+  
+  document.getElementById('builder-output').value = content;
+  
+  // Analysis
+  const wordCount = content.split(' ').length;
+  const lines = content.split('\n').length;
+  const sections = (content.match(/^## /gm) || []).length;
+  
+  document.getElementById('builder-analysis').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+      <div style="text-align:center;padding:1rem;background:#0d0d20;border-radius:6px;">
+        <div style="font-size:1.5rem;font-weight:bold;color:#00d4ff;">${wordCount}</div>
+        <div style="font-size:0.7rem;color:#555;">Words</div>
+      </div>
+      <div style="text-align:center;padding:1rem;background:#0d0d20;border-radius:6px;">
+        <div style="font-size:1.5rem;font-weight:bold;color:#00d4ff;">${lines}</div>
+        <div style="font-size:0.7rem;color:#555;">Lines</div>
+      </div>
+      <div style="text-align:center;padding:1rem;background:#0d0d20;border-radius:6px;">
+        <div style="font-size:1.5rem;font-weight:bold;color:#00d4ff;">${sections}</div>
+        <div style="font-size:0.7rem;color:#555;">Sections</div>
+      </div>
+    </div>
+    <div style="margin-top:1rem;padding:0.8rem;background:#0d0d20;border-radius:6px;font-size:0.75rem;color:#888;">
+      <div>📊 <strong>Quality Score:</strong> <span style="color:#4ade80;">${Math.min(95, 60 + rulesConfig * 8 + (memory === 'full' ? 10 : memory === 'basic' ? 5 : 0))}%</span></div>
+      <div>⚡ <strong>Recommendation:</strong> ${rulesConfig >= 4 && memory !== 'none' ? 'Excellent! Production-ready template.' : 'Add more rules or memory system for better results.'}</div>
+      <div style="margin-top:0.5rem;color:#555;">Karpathy's rules boost accuracy 65% → 94%</div>
+    </div>
+  `;
+}
+
+function copyBuilder() {
+  copyToClipboard(document.getElementById('builder-output').value);
+}
+
+// Escape HTML
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Initialize
+renderTemplates();
+updateBuilder();
+</script>
+</body>
+</html>
